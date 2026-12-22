@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnQuest | Gamified Learning Mentor</title>
+<style>
+:root{--bg:#f5f6ff;--ink:#202342;--muted:#727696;--purple:#6857e8;--purple2:#8d7cff;--cyan:#55c9d8;--card:#fff;--line:#e9e9f5;--green:#20a77a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brand{font-weight:850;font-size:21px;color:var(--purple)}.brand span{color:#252746}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:0;border-radius:12px;padding:10px 15px;background:#eeeefe;color:#5145c5;font-weight:700;cursor:pointer}button.primary{background:var(--purple);color:#fff}button:hover{filter:brightness(.97);transform:translateY(-1px)}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#5548d6,#8879ff);color:#fff;border-radius:24px;padding:28px 32px;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:0 15px 35px #6655df25}.hero h1{font-size:30px;line-height:1.15;margin:8px 0}.hero p{color:#e8e5ff;max-width:580px}.hero .orb{font-size:76px;filter:drop-shadow(0 10px 8px #332c8555)}
+.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800;opacity:.8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #30305b08}.stat{font-size:28px;font-weight:850}.muted{color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.sectionhead h2{font-size:20px;margin:0}.progress{height:9px;background:#efeff8;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:99px;width:0}
+.course{display:flex;align-items:center;gap:14px}.emoji{width:48px;height:48px;border-radius:15px;background:#f0efff;display:grid;place-items:center;font-size:25px;flex-shrink:0}.course h3{margin:0;font-size:16px}.course p{margin:3px 0;color:var(--muted);font-size:13px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}.badgeitem{background:#f5f4ff;border-radius:13px;padding:10px 12px;font-weight:700;font-size:13px}
+.panel{display:none}.panel.active{display:block}.quizbox{max-width:760px;margin:0 auto}.question{font-size:21px;font-weight:800;margin:15px 0}.answers{display:grid;gap:10px}.answer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--ink);font-weight:600}.answer.selected{border:2px solid var(--purple);background:#f4f2ff}.feedback{padding:14px;border-radius:12px;margin:14px 0;background:#effaf5;color:#167753}.hidden{display:none}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.recommend{border-left:4px solid var(--cyan);padding:12px 15px;background:#f2fbfc;border-radius:0 12px 12px 0;margin:10px 0}.tag{display:inline-block;background:#efefff;color:#5749c8;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px;}.hero h1{font-size:25px}.hero .orb{font-size:48px}header{align-items:flex-start;gap:10px;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand">✦ <span>LearnQuest</span></div><nav>
+<button class="navbtn" onclick="show('dashboard')">Dashboard</button><button class="navbtn" onclick="show('learn')">Learning Path</button><button class="navbtn" onclick="show('quiz')">Take a Quiz</button>
+</nav></header>
+<main>
+<section id="dashboard" class="panel active">
+<div class="hero"><div><div class="eyebrow">Your personal learning space</div><h1>Small steps. Big progress.</h1><p>Learn at your own pace, test your knowledge, earn XP and build a learning streak. Your mentor recommends what to practise next.</p><button style="background:#fff;color:#5749c8" onclick="show('quiz')">Start today's challenge →</button></div><div class="orb">🎓</div></div>
+<div class="grid">
+<div class="card"><div class="muted">Total XP</div><div class="stat" id="xp">120</div><div class="muted">Keep learning to level up</div></div>
+<div class="card"><div class="muted">Quizzes completed</div><div class="stat" id="done">2</div><div class="muted">Every attempt helps</div></div>
+<div class="card"><div class="muted">Current level</div><div class="stat" id="level">2</div><div class="muted">Explorer</div></div>
+</div>
+<div class="grid" style="grid-template-columns:1.5fr 1fr">
+<div class="card"><div class="sectionhead"><h2>Weekly learning goal</h2><span class="tag" id="goalLabel">2 of 5 sessions</span></div><div class="progress"><i id="goalbar" style="width:40%"></i></div><p class="muted">Complete short lessons and quizzes to reach your weekly target.</p></div>
+<div class="card"><h2 style="margin-top:0">Mentor's tip 💡</h2><p class="muted" id="tip">Try a short quiz after each lesson to strengthen recall.</p></div>
+</div>
+<div class="sectionhead"><h2>Continue learning</h2><span class="muted">Suggested for you</span></div>
+<div class="grid">
+<div class="card course"><div class="emoji">🧠</div><div><h3>Artificial Intelligence Basics</h3><p>Beginner · 3 lessons</p><button onclick="show('learn')">Open course</button></div></div>
+<div class="card course"><div class="emoji">💻</div><div><h3>Web Development</h3><p>Beginner · 4 lessons</p><button onclick="show('learn')">Open course</button></div></div>
+<div class="card course"><div class="emoji">📊</div><div><h3>Data & Statistics</h3><p>Beginner · 3 lessons</p><button onclick="show('learn')">Open course</button></div></div>
+</div>
+<div class="card"><h2>My achievements</h2><div class="badges" id="badges"><span class="badgeitem">🌱 First Steps</span><span class="badgeitem">🎯 Quiz Starter</span></div></div>
+</section>
+<section id="learn" class="panel">
+<div class="sectionhead"><div><div class="eyebrow" style="color:var(--purple)">Personalized curriculum</div><h2>Choose your next lesson</h2></div><span class="tag">Adaptive learning path</span></div>
+<div class="grid">
+<div class="card"><div class="emoji">🧠</div><h3>Artificial Intelligence Basics</h3><p class="muted">Understand AI, machine learning and everyday applications.</p><div class="progress"><i style="width:66%"></i></div><p class="muted">2 / 3 lessons complete</p><button class="primary" onclick="lesson('AI Basics','AI is the ability of computer systems to perform tasks that usually require human intelligence, such as recognizing patterns and understanding language.')">Study lesson</button></div>
+<div class="card"><div class="emoji">💻</div><h3>Web Development</h3><p class="muted">Learn how websites are structured and styled.</p><div class="progress"><i style="width:25%"></i></div><p class="muted">1 / 4 lessons complete</p><button class="primary" onclick="lesson('HTML Basics','HTML is the markup language used to structure content on a web page. Elements such as headings, paragraphs and links form the page structure.')">Study lesson</button></div>
+<div class="card"><div class="emoji">📊</div><h3>Data & Statistics</h3><p class="muted">Explore data, averages and simple interpretation.</p><div class="progress"><i style="width:0%"></i></div><p class="muted">0 / 3 lessons complete</p><button class="primary" onclick="lesson('Statistics Basics','Statistics is the study of collecting, organizing, analyzing and interpreting data. The mean is the sum of values divided by the number of values.')">Study lesson</button></div>
+</div>
+<div class="card hidden" id="lessonCard"><span class="tag">MICRO LESSON</span><h2 id="lessonTitle"></h2><p id="lessonText"></p><button class="primary" onclick="show('quiz')">I am ready — take quiz</button></div>
+<div class="card"><h3>How the mentor adapts</h3><p class="muted">After a quiz, the prototype checks your score. A lower score suggests revisiting the lesson; a high score suggests moving to the next topic. This demonstrates rule-based adaptation and can later be connected to an AI model.</p></div>
+</section>
+<section id="quiz" class="panel">
+<div class="quizbox card"><span class="tag">DAILY CHALLENGE · 3 QUESTIONS</span><div class="sectionhead"><h2>Knowledge check</h2><span class="muted" id="qcount">Question 1 of 3</span></div><div class="progress"><i id="qbar" style="width:33%"></i></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div id="feedback" class="feedback hidden"></div><div class="row" style="margin-top:18px"><button class="primary" id="next" onclick="nextQ()" disabled>Next question →</button><button onclick="show('dashboard')">Exit quiz</button></div></div>
+</section>
+</main><footer>LearnQuest · Gamified Learning Mentor Agent · Demonstration prototype</footer>
+<script>
+const qs=[
+{q:"What does HTML mainly define?",a:["The structure of a web page","The internet connection","A computer's hardware"],c:0,topic:"Web Development",why:"HTML provides the structure and content of web pages."},
+{q:"Which statement best describes Artificial Intelligence?",a:["Only storing large files","Machines performing tasks that typically require human intelligence","A type of computer screen"],c:1,topic:"Artificial Intelligence",why:"AI systems can perform tasks such as recognizing patterns and understanding language."},
+{q:"What is the mean of 2, 4 and 6?",a:["3","4","6"],c:1,topic:"Data & Statistics",why:"The mean is (2 + 4 + 6) ÷ 3 = 4."}
+];let idx=0,score=0,chosen=null,xp=120,done=2,sessions=2;
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='quiz')renderQ();window.scrollTo(0,0)}
+function renderQ(){chosen=null;document.getElementById('question').textContent=qs[idx].q;document.getElementById('qcount').textContent=`Question ${idx+1} of ${qs.length}`;document.getElementById('qbar').style.width=((idx+1)/qs.length*100)+'%';document.getElementById('feedback').classList.add('hidden');document.getElementById('next').disabled=true;document.getElementById('next').textContent=idx===qs.length-1?'Finish quiz ✓':'Next question →';let box=document.getElementById('answers');box.innerHTML='';qs[idx].a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>select(i,b);box.appendChild(b)})}
+function select(i,b){if(chosen!==null)return;chosen=i;document.querySelectorAll('.answer').forEach(x=>x.disabled=true);b.classList.add('selected');let correct=i===qs[idx].c;if(correct)score++;let f=document.getElementById('feedback');f.classList.remove('hidden');f.textContent=(correct?'Correct! +20 XP. ':'Not quite. ') + qs[idx].why;f.style.background=correct?'#effaf5':'#fff7e9';f.style.color=correct?'#167753':'#8a5b13';document.getElementById('next').disabled=false}
+function nextQ(){if(idx<qs.length-1){idx++;renderQ();return}xp+=score*20;done++;sessions++;document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=done;document.getElementById('level').textContent=Math.floor(xp/100);document.getElementById('goalLabel').textContent=Math.min(sessions,5)+' of 5 sessions';document.getElementById('goalbar').style.width=Math.min(sessions/5*100,100)+'%';document.getElementById('tip').textContent=score>=2?'Great work! Move on to a slightly harder lesson.':'Review the lesson for '+qs.find((q,i)=>i>=0).topic+' and try again.';document.getElementById('feedback').classList.remove('hidden');document.getElementById('feedback').textContent=`Quiz complete! You scored ${score}/${qs.length}. You earned ${score*20} XP. ${score>=2?'Recommendation: progress to the next lesson.':'Recommendation: revise the basics and retry.'}`;document.getElementById('next').disabled=false;document.getElementById('next').textContent='Back to dashboard';document.getElementById('next').onclick=()=>{idx=0;score=0;document.getElementById('next').onclick=nextQ;show('dashboard')}}
+function lesson(t,body){document.getElementById('lessonTitle').textContent=t;document.getElementById('lessonText').textContent=body;document.getElementById('lessonCard').classList.remove('hidden');document.getElementById('lessonCard').scrollIntoView({behavior:'smooth'})}
+renderQ();
+</script></body></html>
